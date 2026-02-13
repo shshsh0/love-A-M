@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для тебя ❤️</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fff5f7;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #game-container { transition: all 0.3s ease; }
+
+        #counter {
+            font-size: 1.5rem;
+            color: #d63384;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .heart {
+            font-size: 110px;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            -webkit-tap-highlight-color: transparent;
+            filter: drop-shadow(0 5px 15px rgba(214, 51, 132, 0.3));
+        }
+
+        /* Блок с сюрпризом */
+        #message {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .photo {
+            width: 300px;
+            max-width: 85vw;
+            height: auto;
+            border: 10px solid white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+            transform: scale(0.9);
+            animation: popIn 0.8s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            to { transform: scale(1); }
+        }
+
+        h1 { color: #d63384; font-size: 2rem; margin: 15px 0 5px; }
+        p { font-size: 1.2rem; color: #774455; line-height: 1.4; margin-top: 0; }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <div id="counter">Постучись в моё сердце 25 раз...</div>
+        <div class="heart" id="heartBtn">❤️</div>
+    </div>
+
+    <div id="message">
+        <img src="https://i.ibb.co/Y4Jcb61j/20260120-172525.jpg" alt="Мы" class="photo">
+        
+        <h1>С праздником! 💖</h1>
+        <p>Каждый удар моего сердца — для тебя.<br>
+        Ты — моё самое большое счастье.<br>
+        Люблю тебя бесконечно!</p>
+    </div>
+
+    <script>
+        let clicks = 0;
+        const target = 25;
+        const heartBtn = document.getElementById('heartBtn');
+        const counter = document.getElementById('counter');
+        const gameContainer = document.getElementById('game-container');
+        const message = document.getElementById('message');
+
+        // Обработка касаний (работает на ПК и смартфонах)
+        heartBtn.addEventListener('pointerdown', function(e) {
+            e.preventDefault();
+            clicks++;
+            let remaining = target - clicks;
+
+            // Анимация «прыжка» сердца
+            heartBtn.style.transform = "scale(0.8)";
+            setTimeout(() => {
+                // Сердце чуть растет с каждым кликом
+                heartBtn.style.transform = scale(${1 + clicks * 0.015});
+            }, 50);
+
+            if (remaining > 0) {
+                counter.innerText = Еще ${remaining} раз...;
+            } else {
+                showSurprise();
+            }
+        });
+function showSurprise() {
+            gameContainer.style.display = 'none';
+            message.style.display = 'block';
+            setTimeout(() => { message.style.opacity = '1'; }, 100);
+            
+            // Запуск эффекта летящих сердечек
+            setInterval(createFloatingHeart, 250);
+        }
+
+        function createFloatingHeart() {
+            const h = document.createElement('div');
+            h.className = 'floating-heart';
+            const icons = ['❤️', '💖', '💝', '💕', '🌸', '✨'];
+            h.innerText = icons[Math.floor(Math.random() * icons.length)];
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = Math.random() * 20 + 20 + 'px';
+            let duration = Math.random() * 2 + 3;
+            h.style.animationDuration = duration + 's';
+            document.body.appendChild(h);
+            setTimeout(() => { h.remove(); }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
